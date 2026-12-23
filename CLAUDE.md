@@ -32,7 +32,7 @@ This app talks to **two independent backends** and it's easy to reach for the wr
   user profiles, progress tracking, admin user management, and podcast audio files. React components
   call the Firebase client SDK directly (`src/lib/firebase.ts` exports `auth`, `db`, `storage`) —
   there is no REST layer in between. See `Auth.tsx`, `App.tsx`, `UserManagement.tsx`.
-- **`server.ts`** (Express, run via `tsx` in dev / bundled with esbuild for prod) only hosts three
+- **`server.ts`** (Express, run via `tsx` in dev / bundled with esbuild for prod) only hosts four
   stateless endpoints that need a server-side secret or server-side work the browser can't do:
   - `POST /api/tutor/explain` — Gemini call to review one already-answered multiple-choice practice
     question (used by `ModuleSection.tsx`). Expects real `options`/`selectedOption`/`correctOption`.
@@ -104,8 +104,8 @@ so an uncaught error in one tab shows a recoverable fallback instead of a blank 
 Same pattern as `LinkSafe/`: multi-stage `Dockerfile` builds the Vite client and esbuild-bundles
 `server.ts` to `dist/server.cjs`; GitHub Actions (`.github/workflows/release.yml`) builds the image
 on every published Release, pushes to `ghcr.io/johnlobo/b2-english-prep-suite:latest`, and deploys
-via SSH to `/home/ubuntu/docker/b2-english-prep-suite/`. Reverse proxy: Nginx Proxy Manager on the
-same Docker `proxy-network`, forwarding to container `b2-english-prep-suite:3000`.
+via SSH to `/home/ubuntu/docker/b2-english-prep-suite/`. Reverse proxy: Caddy on the
+external Docker network `proxy`, forwarding to container `b2-english-prep-suite:3000`.
 
 `VITE_ADMIN_BOOTSTRAP_PASSWORD` is a client-exposed Vite var, so it must be passed as a Docker
 **build arg** (`secrets.VITE_ADMIN_BOOTSTRAP_PASSWORD` in the workflow) — unlike `GEMINI_API_KEY`,
