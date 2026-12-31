@@ -52,9 +52,6 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd /home/ubuntu/docker/b2-english-prep-suite
-            echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-            docker compose pull b2-english-prep-suite
-            docker compose up -d --no-build
-            docker image prune -f
+          # La clave del servidor tiene un comando forzado (deploy-app b2-english-prep-suite):
+          # este script se ignora; el servidor siempre hace lo mismo.
+          script: deploy
